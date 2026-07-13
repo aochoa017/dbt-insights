@@ -82,3 +82,4 @@ Issues and pull requests are welcome. If you'd like to propose a new KPI, open a
 ## License
 
 Apache License 2.0 — see [LICENSE](./LICENSE).
+
