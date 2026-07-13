@@ -1,0 +1,54 @@
+# --- dbt ---
+target/
+dbt_packages/
+dbt_modules/
+logs/
+.user.yml
+
+# --- Python (collector) ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# --- Docker / volumes locales ---
+# Datos persistentes de Postgres y Grafana si se montan como carpetas locales
+# en lugar de volúmenes nombrados de Docker.
+postgres-data/
+grafana-data/
+*.pid
+
+# --- Variables de entorno y secretos ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Bases de datos locales (si usas DuckDB/SQLite como alternativa) ---
+*.duckdb
+*.sqlite
+*.sqlite3
+*.db
+
+# --- IDE / editor ---
+.vscode/
+.idea/
+*.swp
+
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db
+
+# --- Logs generales ---
+*.log
+
+# --- Personal ---
+.personal/
