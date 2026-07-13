@@ -35,6 +35,33 @@ No warehouse credentials and no adapter-specific logic required: everything it c
 
 The whole stack runs on Docker via `docker-compose`: the `collector` parses the artifacts and writes them to Postgres; Grafana connects natively to Postgres for dashboards and alerting (Slack, email, or webhook), with no need to build a custom notification engine.
 
+## Repository structure
+
+```
+dbt-insights/
+├── collector/
+│   ├── __init__.py
+│   ├── cli.py
+│   ├── db.py
+│   ├── parse_manifest.py
+│   └── parse_run_results.py
+├── docker-compose.yml
+├── grafana/
+│   ├── provisioning/
+│   │   ├── dashboards/
+│   │   │   └── dashboard.yml
+│   │   └── datasources/
+│   │       └── datasource.yml
+│   └── dashboards/
+├── sql/
+│   └── schema.sql
+├── examples/
+│   └── dbt_project.yml
+├── requirements.txt
+├── README.md
+└── LICENSE
+```
+
 ## Quickstart
 
 ```bash
