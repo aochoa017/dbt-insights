@@ -1,0 +1,4 @@
+# Example dbt_project.yml snippet for dbt-insights capture hook
+
+on-run-end:
+  - "{{ dbt_insights.capture() }}"

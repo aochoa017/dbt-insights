@@ -1,0 +1,36 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: dbt_insights_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dbt_insights
+      POSTGRES_PASSWORD: dbt_insights
+      POSTGRES_DB: dbt_insights
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - 5432:5432
+
+  grafana:
+    image: grafana/grafana:10.0.0
+    container_name: dbt_insights_grafana
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_INSTALL_PLUGINS: grafana-piechart-panel
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning
+      - ./grafana/dashboards:/var/lib/grafana/dashboards
+    depends_on:
+      - postgres
+    ports:
+      - 3000:3000
+
+volumes:
+  postgres-data:
+  grafana-data:

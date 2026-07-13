@@ -1,0 +1,15 @@
+apiVersion: 1
+kind: Datasource
+metadata:
+  name: PostgreSQL
+  labels:
+    - dbt-insights
+spec:
+  access: proxy
+  type: postgres
+  url: postgres:5432
+  database: dbt_insights
+  user: dbt_insights
+  password: dbt_insights
+  jsonData:
+    sslmode: disable
